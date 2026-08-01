@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Exchange — Dashboard</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2A4A; --blue:#1B4F91; --sky:#3B82C4;
+    --bg:#F3F6FA; --white:#FFFFFF; --ink:#152238;
+    --slate:#66738A; --border:#DCE3ED; --green:#1E8F5D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{font-family:'Inter',sans-serif; background:var(--bg); color:var(--ink);}
+  a{text-decoration:none; color:inherit;}
+
+  header{
+    background:var(--navy); color:var(--white);
+    padding:18px 6vw; display:flex; justify-content:space-between; align-items:center;
+  }
+  .logo{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:1.2rem; display:flex; align-items:center; gap:10px;}
+  .logo-mark{width:30px; height:30px; background:var(--white); color:var(--navy); border-radius:7px; display:flex; align-items:center; justify-content:center; font-weight:800; font-size:0.9rem;}
+  .logout{font-size:0.85rem; color:rgba(255,255,255,0.7);}
+
+  main{padding:40px 6vw; max-width:900px; margin:0 auto;}
+  .welcome{margin-bottom:30px;}
+  .welcome h1{font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:1.6rem; margin-bottom:6px;}
+  .welcome p{color:var(--slate); font-size:0.95rem;}
+
+  .balance-card{
+    background:linear-gradient(135deg, var(--navy), var(--blue));
+    color:var(--white); border-radius:14px; padding:28px;
+    margin-bottom:30px;
+  }
+  .balance-label{font-size:0.8rem; color:rgba(255,255,255,0.6); margin-bottom:8px;}
+  .balance-amount{font-family:'Plus Jakarta Sans',sans-serif; font-weight:800; font-size:2.2rem;}
+
+  .grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-bottom:36px;}
+  .action{
+    background:var(--white); border:1px solid var(--border); border-radius:12px;
+    padding:20px; text-align:center; font-weight:600; font-size:0.9rem; color:var(--blue);
+  }
+
+  .status-note{
+    background:#FFF7E6; border:1px solid #F2D9A0; color:#8A6110;
+    border-radius:10px; padding:16px 18px; font-size:0.88rem;
+  }
+
+  @media (max-width:700px){ .grid{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo"><span class="logo-mark">PE</span> Pak Exchange</div>
+  <a class="logout" href="pak-exchange-login.html">Log out</a>
+</header>
+
+<main>
+  <div class="welcome">
+    <h1>Welcome, Muhammad Tahir</h1>
+    <p>Your account has been created successfully.</p>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-label">Available balance</div>
+    <div class="balance-amount">PKR 0.00</div>
+  </div>
+
+  <div class="grid">
+    <div class="action">Send Money</div>
+    <div class="action">Receive Money</div>
+    <div class="action">Transaction History</div>
+  </div>
+
+  <div class="status-note">
+    This is a demo dashboard with placeholder data. To show real balances and transactions, this page needs to be connected to a backend and database.
+  </div>
+</main>
+
+</body>
+</html>

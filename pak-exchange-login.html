@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="ur">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pak Exchange — Login or Register</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0F2A4A;
+    --blue:#1B4F91;
+    --sky:#3B82C4;
+    --bg:#F3F6FA;
+    --white:#FFFFFF;
+    --ink:#152238;
+    --slate:#66738A;
+    --border:#DCE3ED;
+    --green:#1E8F5D;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  body{
+    font-family:'Inter',sans-serif;
+    background:var(--bg);
+    color:var(--ink);
+    min-height:100vh;
+  }
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    min-height:100vh;
+  }
+
+  /* ===== Left brand/trust panel ===== */
+  .brand-panel{
+    background:linear-gradient(160deg, var(--navy) 0%, var(--blue) 100%);
+    color:var(--white);
+    padding:50px 4vw;
+    display:flex;
+    flex-direction:column;
+    justify-content:space-between;
+    position:relative;
+    overflow:hidden;
+  }
+  .brand-panel::after{
+    content:"";
+    position:absolute;
+    width:520px; height:520px;
+    border-radius:50%;
+    border:1px solid rgba(255,255,255,0.08);
+    right:-180px; bottom:-180px;
+  }
+  .logo{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:800;
+    font-size:1.5rem;
+    letter-spacing:0.3px;
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .logo-mark{
+    width:34px; height:34px;
+    background:var(--white);
+    color:var(--navy);
+    border-radius:8px;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800;
+    font-size:1.05rem;
+  }
+  .brand-copy h1{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    font-size:clamp(1.8rem,3vw,2.5rem);
+    line-height:1.2;
+    max-width:14ch;
+    margin-bottom:16px;
+  }
+  .brand-copy p{
+    color:rgba(255,255,255,0.75);
+    max-width:36ch;
+    font-size:0.95rem;
+  }
+
+  .rate-ticker{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.15);
+    border-radius:12px;
+    padding:18px 20px;
+    backdrop-filter:blur(4px);
+  }
+  .rate-ticker-title{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:0.68rem;
+    letter-spacing:1.5px;
+    text-transform:uppercase;
+    color:rgba(255,255,255,0.55);
+    margin-bottom:12px;
+  }
+  .rate-row{
+    display:flex; justify-content:space-between;
+    padding:8px 0;
+    font-size:0.9rem;
+    border-top:1px solid rgba(255,255,255,0.1);
+  }
+  .rate-row:first-of-type{border-top:none;}
+  .rate-row .up{color:#7CE0A8;}
+  .rate-row .down{color:#F3A6A6;}
+
+  .trust-badges{
+    display:flex;
+    gap:22px;
+    font-size:0.78rem;
+    color:rgba(255,255,255,0.6);
+    margin-top:26px;
+  }
+  .trust-badges span{display:flex; align-items:center; gap:6px;}
+  .dot{width:6px; height:6px; border-radius:50%; background:var(--green);}
+
+  /* ===== Right form panel ===== */
+  .form-panel{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:40px 6vw;
+  }
+  .form-box{width:100%; max-width:420px;}
+  .tabs{
+    display:flex;
+    border-bottom:1px solid var(--border);
+    margin-bottom:30px;
+  }
+  .tab-btn{
+    flex:1;
+    background:none;
+    border:none;
+    padding:14px 0;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    color:var(--slate);
+    cursor:pointer;
+    border-bottom:2px solid transparent;
+    transition:all .2s ease;
+  }
+  .tab-btn.active{color:var(--blue); border-bottom-color:var(--blue);}
+
+  .panel{display:none;}
+  .panel.active{display:block;}
+
+  h2.form-title{
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:700;
+    font-size:1.5rem;
+    margin-bottom:6px;
+  }
+  .form-sub{color:var(--slate); font-size:0.9rem; margin-bottom:26px;}
+
+  .field{margin-bottom:18px;}
+  .field label{
+    display:block;
+    font-size:0.83rem;
+    font-weight:500;
+    margin-bottom:7px;
+    color:var(--ink);
+  }
+  .field input, .field select{
+    width:100%;
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    font-family:'Inter',sans-serif;
+    font-size:0.92rem;
+    background:var(--white);
+    color:var(--ink);
+    outline:none;
+    transition:border-color .2s ease;
+  }
+  .field input:focus, .field select:focus{border-color:var(--sky); box-shadow:0 0 0 3px rgba(59,130,196,0.15);}
+
+  .row-2{display:grid; grid-template-columns:1fr 1fr; gap:14px;}
+
+  .account-type{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:12px;
+    margin-bottom:20px;
+  }
+  .account-type label{
+    border:1px solid var(--border);
+    border-radius:8px;
+    padding:14px;
+    text-align:center;
+    font-size:0.88rem;
+    font-weight:500;
+    color:var(--slate);
+    cursor:pointer;
+    transition:all .2s ease;
+  }
+  .account-type input{display:none;}
+  .account-type input:checked + label{
+    border-color:var(--blue);
+    color:var(--blue);
+    background:rgba(27,79,145,0.06);
+  }
+
+  .form-foot-row{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:0.85rem;
+    margin-bottom:22px;
+  }
+  .form-foot-row a{color:var(--blue); font-weight:500;}
+  .checkbox-row{display:flex; align-items:flex-start; gap:8px; font-size:0.83rem; color:var(--slate); margin-bottom:22px;}
+  .checkbox-row a{color:var(--blue);}
+  .checkbox-row input{margin-top:3px;}
+
+  .submit-btn{
+    width:100%;
+    padding:13px;
+    background:var(--blue);
+    color:var(--white);
+    border:none;
+    border-radius:8px;
+    font-family:'Plus Jakarta Sans',sans-serif;
+    font-weight:600;
+    font-size:0.95rem;
+    cursor:pointer;
+    transition:background .2s ease;
+  }
+  .submit-btn:hover{background:var(--navy);}
+
+  .help-line{
+    text-align:center;
+    font-size:0.83rem;
+    color:var(--slate);
+    margin-top:20px;
+  }
+  .help-line a{color:var(--blue); font-weight:500;}
+
+  @media (max-width:860px){
+    .wrap{grid-template-columns:1fr;}
+    .brand-panel{display:none;}
+    .form-panel{padding:30px 6vw;}
+  }
+  input:focus-visible, select:focus-visible, button:focus-visible{
+    outline:2px solid var(--sky); outline-offset:2px;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <!-- Left brand panel -->
+  <div class="brand-panel">
+    <div class="logo"><span class="logo-mark">PE</span> Pak Exchange</div>
+
+    <div class="brand-copy">
+      <h1>Send &amp; receive money, worldwide.</h1>
+      <p>Trusted currency exchange and remittance for individuals and businesses across Pakistan.</p>
+    </div>
+
+    <div>
+      <div class="rate-ticker">
+        <div class="rate-ticker-title">Live Exchange Rates</div>
+        <div class="rate-row"><span>USD / PKR</span><span class="up">278.45 ▲</span></div>
+        <div class="rate-row"><span>GBP / PKR</span><span class="up">352.10 ▲</span></div>
+        <div class="rate-row"><span>AED / PKR</span><span class="down">75.80 ▼</span></div>
+      </div>
+      <div class="trust-badges">
+        <span><span class="dot"></span> Secure transfers</span>
+        <span><span class="dot"></span> 24/7 support</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right form panel -->
+  <div class="form-panel">
+    <div class="form-box">
+      <div class="tabs">
+        <button class="tab-btn active" onclick="switchTab('login')">Log in</button>
+        <button class="tab-btn" onclick="switchTab('register')">Register</button>
+      </div>
+
+      <!-- LOGIN -->
+      <div class="panel active" id="login">
+        <h2 class="form-title">Welcome back</h2>
+        <p class="form-sub">Log in to send &amp; receive money online.</p>
+        <form id="login-form" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+          <div class="field">
+            <label for="login-email">Email or phone number</label>
+            <input type="text" id="login-email" placeholder="you@example.com" required>
+          </div>
+          <div class="field">
+            <label for="login-pass">Password</label>
+            <input type="password" id="login-pass" placeholder="••••••••" required>
+          </div>
+          <div class="form-foot-row">
+            <label style="display:flex; align-items:center; gap:6px; color:var(--slate);">
+              <input type="checkbox"> Remember me
+            </label>
+            <a href="#">Forgot password?</a>
+          </div>
+          <button type="submit" class="submit-btn">Log in</button>
+        </form>
+        <div id="login-success" style="display:none; text-align:center; padding:30px 0;">
+          <div style="width:50px;height:50px;border-radius:50%;background:rgba(30,143,93,0.12);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.4rem;">✓</div>
+          <h2 class="form-title">Logged in</h2>
+          <p class="form-sub">Demo submission received — connect a backend to process real logins.</p>
+        </div>
+        <p class="help-line">Any problem logging in? <a href="#">Get help</a></p>
+      </div>
+
+      <!-- REGISTER -->
+      <div class="panel" id="register">
+        <h2 class="form-title">Become a member</h2>
+        <p class="form-sub">Create your Pak Exchange account.</p>
+        <form id="register-form" onsubmit="event.preventDefault(); window.location.href='dashboard.html';">
+          <div class="account-type">
+            <input type="radio" name="acc-type" id="acc-personal" checked>
+            <label for="acc-personal">Personal</label>
+            <input type="radio" name="acc-type" id="acc-business">
+            <label for="acc-business">Business</label>
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="reg-fname">First name</label>
+              <input type="text" id="reg-fname" required>
+            </div>
+            <div class="field">
+              <label for="reg-lname">Last name</label>
+              <input type="text" id="reg-lname" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reg-email">Email address</label>
+            <input type="email" id="reg-email" required>
+          </div>
+          <div class="field">
+            <label for="reg-country">Country</label>
+            <select id="reg-country" required>
+              <option value="">Select country</option>
+              <option>Pakistan</option>
+              <option>United Arab Emirates</option>
+              <option>Saudi Arabia</option>
+              <option>United Kingdom</option>
+              <option>United States</option>
+              <option>Canada</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="reg-pass">Password</label>
+            <input type="password" id="reg-pass" required>
+          </div>
+          <div class="checkbox-row">
+            <input type="checkbox" required>
+            <span>I agree to the <a href="#">Terms &amp; Conditions</a> and Privacy Policy.</span>
+          </div>
+          <button type="submit" class="submit-btn">Register</button>
+        </form>
+        <div id="register-success" style="display:none; text-align:center; padding:30px 0;">
+          <div style="width:50px;height:50px;border-radius:50%;background:rgba(30,143,93,0.12);color:var(--green);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-size:1.4rem;">✓</div>
+          <h2 class="form-title">Account created</h2>
+          <p class="form-sub">Demo submission received — no data was actually saved. Connect a backend to store real accounts.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function switchTab(name){
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
+    event.currentTarget.classList.add('active');
+    document.getElementById(name).classList.add('active');
+  }
+</script>
+
+</body>
+</html>
